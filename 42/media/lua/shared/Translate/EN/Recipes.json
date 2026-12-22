@@ -2692,5 +2692,7 @@
     "SurfacePoster4": "Hang on Wall (Table/Surface)",
     "SurfacePoster5": "Hang on Wall (Table/Surface)",
     "SurfacePoster6": "Hang on Wall (Table/Surface)",
-    "SurfacePoster7": "Hang on Wall (Table/Surface)"
+    "SurfacePoster7": "Hang on Wall (Table/Surface)",
+    "OpenBoxOf50Bullets_556": "Open Box (50 Bullets)",
+    "place50BulletsInBox_556": "Pack Ammo in Box (50 Bullets)"
 }

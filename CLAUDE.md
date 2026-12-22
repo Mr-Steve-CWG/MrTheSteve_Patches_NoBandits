@@ -332,13 +332,16 @@ Scope: Both repos. Soft dependency — only engages when `GunsOfMarz` is in the 
 
 **5.56x45 box count (50→20):** confirmed intentional GoM-side rebalance (pulls 5.56 down to match the 20-round standard other rifle calibers already used), not a bug. Steve wants it reverted anyway.
 
-**5.56x45 box/carton/crate 50-round restore (2026-08-31):** `42\media\scripts\GoM_556x45_Box50_Restore.txt` — script-only override (no Lua), two module blocks matching GoM's own structure exactly (`module MarzGuns` for items, `module Base` for the recipe). Restores all 15 item variants (5 each of Box/Carton/Crate × base/HollowPoint/ArmorPiercing/Subsonic/Overpressured) to their pre-nerf weights and `marzguns:ammobox50` tag, and overrides `OpenBoxOf50Bullets` to add the 5.56 bullet-type mappings (that recipe currently only knows 9x19/.45/.38/.357 — carries those 4 forward verbatim plus adds 5 new 5.56 entries, since PZ replaces the whole recipe block rather than merging).
+**5.56x45 50-round boxes (rewritten 2026-12-22):** `42\media\scripts\GoM_556x45_Box50.txt` + `42\media\lua\shared\GoM_556x45_Box50.lua`. Replaces `GoM_556x45_Box50_Restore.txt`, which never covered packing (20 rounds packed into a box would have opened as 50) and used a tag that was never registered.
 
-Weights confirmed via the still-installed `GunsOfMarzPreviousVersion` (id `MarzGuns`, workshop 3722134990) for the box (0.383, was `OpenBoxOf50Bullets`/`marzguns:ammobox50` pre-nerf). Carton and crate weights aren't directly attested pre-nerf (old version didn't have a Carton/Crate tier at 50 rounds to compare) — derived from the current build's own internal packing-efficiency ratio, confirmed consistent at both tiers: `carton_weight / (12 × box_weight) = 0.800` and `crate_weight / (4 × carton_weight) = 0.800` hold exactly at the current 20-round weights, so the same 0.800 factor was applied scaling up from the restored box weight: carton = 12 × 0.383 × 0.8 = 3.677, crate = 4 × 3.677 × 0.8 = 11.766.
+- Partial item redefinitions set box/carton/crate weights (0.383 / 3.677 / 11.766) and point each box at `OpenBoxOf50Bullets_556`.
+- New recipes `OpenBoxOf50Bullets_556` and `place50BulletsInBox_556` list the five 5.56 items explicitly. No item tags are changed. Custom tags would have to be registered in `media\registries.lua`.
+- GoM's `OpenBoxOf20Bullets` and `place20BulletsInBox` get only an `OnTest` line that rejects 5.56. Redefining a craftRecipe adds to it, so never restate its inputs (`Duplicate Prop2` crash).
+- Carton (12 boxes = 600) and crate (4 cartons = 2400) recipes are untouched.
+- **Not yet tested in game.** The partial-redefinition plus `OnTest` approach needs confirming: no 20-round open or pack option should be offered for 5.56.
+- Existing 5.56 boxes in a save will open for 50.
 
-Script-only overrides merge by `module` + item/recipe name across all active mods, not by matching file path like Lua overrides — this file's own path under `42\media\scripts\` doesn't need to mirror GoM's folder structure, only the module and name have to match. Load order is what decides which definition wins, which is why this depends on `loadModAfter=GunsOfMarz,SWMG` already being correct (see above) — this override would silently lose the same way the MCF fix originally did if that entry were ever removed or reordered.
-
-**Maintenance note:** this is a genuine design reversal, not a bug fix — sits outside the normal root-cause-fix pattern and needs a deliberate re-check (not just a "did it still load" check) on every GoM update, since `OpenBoxOf50Bullets`'s mapper list is a hardcoded snapshot that silently goes stale if GoM adds/renames calibers on that recipe.
+This is a design reversal, not a bug fix: re-check on every GoM update. `loadModAfter=GunsOfMarz,SWMG` is required.
 
 ---
 
