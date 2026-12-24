@@ -403,6 +403,8 @@ Patches PROJECT RV Interior (Workshop 3543229299) and vanilla `ISVehicleDashboar
 
 ---
 
+- **Placed furniture vanishes (42.21+):** vanilla added a leading `_character` to `ISMoveableSpriteProps:placeMoveableInternal`, now `(_character, _square, _item, _spriteName)`. A mod still wrapping it with three args drops the sprite name, so the item is consumed and nothing is placed. Confirmed 2026-12 on 42.23.0 with Nick's Moveable Workstations (workshop 3782735637, `NMW_Serializer.lua`); disabling the mod fixed it. Disabled rather than patched, per Steve.
+- A mod that errors every frame can rotate all useful history out of `console.txt` and `DebugLog` (PeekAView did this on 42.23.0: `NoSuchFieldError ... fboRenderChunk`). Disable it and reproduce before concluding the logs show nothing.
 - `goto` / `::label::` are Lua 5.2 syntax -- Kahlua (PZ's VM) does not support them. The parser treats `goto` as a variable name and throws `'=' expected near 'continue'`. Replace with `if condition then ... end` blocks.
 - `sendObjectChange('state')` crashes in B42 — use `IsoObjectChange.STATE`
 - Java collections use `:size()` / `:get(i)` with 0-based indexing, not Lua `#` / `[]`
