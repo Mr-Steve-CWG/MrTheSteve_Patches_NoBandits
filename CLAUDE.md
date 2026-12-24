@@ -338,7 +338,8 @@ Scope: Both repos. Soft dependency — only engages when `GunsOfMarz` is in the 
 - New recipes `OpenBoxOf50Bullets_556` and `place50BulletsInBox_556` list the five 5.56 items explicitly. No item tags are changed. Custom tags would have to be registered in `media\registries.lua`.
 - GoM's `OpenBoxOf20Bullets` and `place20BulletsInBox` get only an `OnTest` line that rejects 5.56. Redefining a craftRecipe adds to it, so never restate its inputs (`Duplicate Prop2` crash).
 - Carton (12 boxes = 600) and crate (4 cartons = 2400) recipes are untouched.
-- **Not yet tested in game.** The partial-redefinition plus `OnTest` approach needs confirming: no 20-round open or pack option should be offered for 5.56.
+- **Confirmed working in game by Steve (reported 2026-12-24).**
+- Installed on FamilyRoom as a standalone mod, `C:\Users\steve\Zomboid\mods\GoM556Box50` (id `MrTheSteve_GoM556Box50`), a copy of the two files above plus the two recipe translation keys. It is not linked to this repo, so later edits must be copied over. The full patch mod stays shelved.
 - Existing 5.56 boxes in a save will open for 50.
 
 This is a design reversal, not a bug fix: re-check on every GoM update. `loadModAfter=GunsOfMarz,SWMG` is required.
